@@ -10,18 +10,17 @@ body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background-color
 .snowflakes { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; overflow:hidden; }
 .snowflake { position:absolute; top:-20px; color:#fff; text-shadow:0 0 5px rgba(255,255,255,0.8); animation:fall linear infinite; user-select:none; }
 @keyframes fall { 0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:1;} 25%{transform:translateY(25vh) translateX(15px) rotate(90deg);} 50%{transform:translateY(50vh) translateX(-15px) rotate(180deg);} 75%{transform:translateY(75vh) translateX(15px) rotate(270deg);} 100%{transform:translateY(110vh) translateX(-15px) rotate(360deg);opacity:0.3;} }
-header { background:linear-gradient(135deg,#ff0055,#7a00ff); text-align:center; padding:50px 20px; box-shadow:0 4px 15px rgba(255,0,85,0.4); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:20px; }
-.header-route { flex-shrink:0; width:220px; height:100px; }
+header { background:linear-gradient(135deg,#ff0055,#7a00ff); text-align:center; padding:50px 20px; box-shadow:0 4px 15px rgba(255,0,85,0.4); position:relative; overflow:hidden; }
+.header-route { position:absolute; right:80px; top:50%; transform:translateY(-50%); width:220px; height:100px; z-index:1; }
 .header-route svg { width:100%; height:100%; }
 .header-route-path { fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px #fff); stroke-dasharray:500; stroke-dashoffset:500; animation:drawHeaderRoute 4s ease-in-out infinite; }
 @keyframes drawHeaderRoute { 0%{stroke-dashoffset:500;opacity:0;} 10%{opacity:1;} 50%{stroke-dashoffset:0;opacity:1;} 80%{stroke-dashoffset:0;opacity:1;} 95%{opacity:0;} 100%{stroke-dashoffset:500;opacity:0;} }
-.header-text { flex:1; }
 header::before { content:'🎄 ❄️ 🎅 ❄️ 🎄'; position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:1.5rem; letter-spacing:20px; opacity:0.8; animation:twinkle 2s ease-in-out infinite; }
 header::after { content:'🎁 ❄️ ⛄ ❄️ 🎁'; position:absolute; bottom:10px; left:50%; transform:translateX(-50%); font-size:1.5rem; letter-spacing:20px; opacity:0.8; animation:twinkle 2s ease-in-out infinite 1s; }
 @keyframes twinkle { 0%,100%{opacity:0.6;} 50%{opacity:1;} }
-header h1 { font-size:3.5rem; text-transform:uppercase; letter-spacing:4px; text-shadow:3px 3px 0 #000; animation:glow 2s ease-in-out infinite alternate; margin-top:20px; }
+header h1 { font-size:3.5rem; text-transform:uppercase; letter-spacing:4px; text-shadow:3px 3px 0 #000; animation:glow 2s ease-in-out infinite alternate; position:relative; z-index:2; }
 @keyframes glow { from{text-shadow:3px 3px 0 #000,0 0 10px #ff0055;} to{text-shadow:3px 3px 0 #000,0 0 20px #ff0055,0 0 30px #ff0055,0 0 40px #00ff88;} }
-header p { font-size:1.3rem; opacity:0.9; margin-top:10px; font-style:italic; }
+header p { font-size:1.3rem; opacity:0.9; margin-top:10px; font-style:italic; position:relative; z-index:2; }
 .tabs-nav { display:flex; justify-content:center; gap:15px; background:#151515; padding:15px; position:sticky; top:0; z-index:500; border-bottom:2px solid #333; flex-wrap:wrap; }
 .tab-btn { background:#1a1a1a; color:#888; border:2px solid #333; padding:12px 30px; border-radius:30px; font-size:1.1rem; font-weight:bold; cursor:pointer; transition:all .3s; text-transform:uppercase; }
 .tab-btn:hover { color:#fff; border-color:#ff0055; }
@@ -389,10 +388,8 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <path class="header-route-path" d="M 270 226 L 278 228 L 289 231 L 295 240 L 303 244 L 315 243 L 325 238 L 332 238 L 339 236 L 351 239 L 361 234 L 365 235 L 370 234 L 387 239 L 390 239 L 395 243 L 403 250 L 414 252 L 422 246 L 412 239 L 409 232 L 399 225 L 392 223 L 386 227 L 381 224 L 375 226 L 369 221 L 364 225 L 343 222 L 340 217 L 333 219 L 329 213 L 321 217 L 317 215 L 322 211 L 312 208 L 298 208 L 292 200 L 298 191 L 302 184 L 297 186 L 290 183 L 292 179 L 295 175 L 294 168 L 294 168" />
 </svg>
 </div>
-<div class="header-text">
 <h1>🎄 ВЕЛИКИЕ ГОНКИ GP 2026 🎄</h1>
 <p>❄️ безумная и никому ненужная статистика ❄️</p>
-</div>
 </header>
 
 <nav class="tabs-nav">
@@ -430,9 +427,9 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 </div></section>
 <section><h2>🛣️ Промежуточные заезды</h2>
 <div class="stats-grid">
-<div class="stat-card"><h3>🎄 ПП (По правилам)</h3><p>62</p><div class="sub-divider"></div><div class="sub-line">❄️ Основной формат гонок</div></div>
-<div class="stat-card"><h3>🎁 БП (Без правил)</h3><p>18</p><div class="sub-divider"></div><div class="sub-line">⛄ Хаос и разрушение</div></div>
-<div class="stat-card"><h3>⭐ Смешанные (ПП+БП)</h3><p>12</p><div class="sub-divider"></div><div class="sub-line">🎅 Комбинированные заезды</div></div>
+<div class="stat-card"><h3>🎄 ПП (По правилам)</h3><p>63</p><div class="sub-divider"></div><div class="sub-line">❄️ Основной формат гонок</div></div>
+<div class="stat-card"><h3>🎁 БП (Без правил)</h3><p>11</p><div class="sub-divider"></div><div class="sub-line">⛄ Хаос и разрушение</div></div>
+<div class="stat-card"><h3>⭐ Смешанные (ПП+БП)</h3><p>6</p><div class="sub-divider"></div><div class="sub-line">🎅 Комбинированные заезды</div></div>
 </div></section>
 <section><h2>🎉 Темы выпусков</h2>
 <div class="special-strip">
@@ -909,7 +906,7 @@ function showRoute(type, btnElement){
 }
 
 const songs = [
-    { series: 2, time: '40:50', type: 'song', performers: ['Макс', 'Саня'], title: '«Часики» — Валерия' },
+    { series: 1, time: '01:00', type: 'song', performers: ['Макс', 'Саня'], title: '«Возле дома твоего» — Серёга' },
     { series: 3, time: '10:30', type: 'jazz', performers: ['Кирвл'], title: 'Джазз' },
     { series: 3, time: '29:40', type: 'song', performers: ['Макс', 'Ярик'], title: '«Моя хулиганка (В темноте мы пляшем танго)» — Holidayboy' },
     { series: 3, time: '59:00', type: 'song', performers: ['Макс'], title: '«Люби меня долго» — Ирина Дубцова' },
@@ -923,7 +920,10 @@ const songs = [
     { series: 8, time: '00:25', type: 'author', performers: ['Ярик'], title: 'Джингл «Сссссссентябрь»' },
     { series: 9, time: '11:19', type: 'jazz', performers: ['Кирвл'], title: 'Джазз' },
     { series: 10, time: '12:35', type: 'jazz', performers: ['Кирвл'], title: 'Джазз' },
+    { series: 11, time: '42:47', type: 'song', performers: ['Саня'], title: '«Франсе (На мне французский ля порфюм)» — Voskresenskii' },
+    { series: 11, time: '44:35', type: 'cover', performers: ['Саня'], title: '«Франсе (На мне испанский х*й пармэ)» — Кавер Voskresenskii' },
     { series: 12, time: '08:00', type: 'jazz', performers: ['Кирвл'], title: 'Джазз' },
+    { series: 12, time: '46:30', type: 'cover', performers: ['Саня'], title: '«Франсе (На мне испанский портмоне)» — Кавер Voskresenskii' },
     { series: 13, time: '08:20', type: 'jazz', performers: ['Кирвл'], title: 'Джазз' },
     { series: 13, time: '33:30', type: 'song', performers: ['Саня', 'Ярик'], title: '«Городок (А как хочется вернуться)» — Анджелика Ворум' },
     { series: 13, time: '41:30', type: 'song', performers: ['Саня'], title: '«Тапочка (Тапи тапи тапочку в пол)» — T1One' },
@@ -939,7 +939,11 @@ const songs = [
     { series: 18, time: '00:00', type: 'song', performers: ['Саня', 'Макс'], title: '«Новогодняя» — Дискотека Авария' },
     { series: 18, time: '01:15', type: 'jazz', performers: ['Кирвл'], title: 'Джазз' },
     { series: 18, time: '04:00', type: 'song', performers: ['Ярик'], title: '«Видно не судьба» — Натали' },
-    { series: 19, time: '01:02:40', type: 'author', performers: ['Макс'], title: '«Плюс минус, Киря соси пин…»' }
+    { series: 19, time: '01:02:40', type: 'author', performers: ['Макс'], title: '«Плюс минус, Киря соси пин…»' },
+    { series: 20, time: '00:00', type: 'author', performers: ['Саня'], title: '«Чувак, я твой Ксяоми ночью разряжу»' },
+    { series: 20, time: '00:00', type: 'song', performers: ['Саня', 'Кирвл'], title: 'Диалог про Дашу Воронину' },
+    { series: 20, time: '00:00', type: 'author', performers: ['Саня'], title: '«Сейчас бы снюс закинуть»' },
+    { series: 20, time: '00:00', type: 'song', performers: ['Саня', 'Кирвл', 'Макс'], title: '«А ты научился контролировать свой оргАн?»' }
 ];
 const typeIcons = { song: '🎵', jazz: '🎷', cover: '🎤', author: '✍️' };
 let currentTypeFilter = 'all';
@@ -1007,7 +1011,7 @@ sanya:{name:'Александр Булкин',color:'sanya',bgImage:'sanya-bg.pn
 }},
 max:{name:'Макс',color:'max',bgImage:'max-bg.png',image:'max-char.png',points:48,spent:'4 015 000 $',expensiveCar:'Progen Emerus',expensivePrice:'523 500 $',expensiveSeriya:17,cheapCar:'Dundreary Virgo Classic Custom',cheapPrice:'41 000 $',cheapSeriya:1,places:{first:65,second:63,third:57,fourth:34},seriesPlaces:{first:6,second:4,third:6,fourth:3},playerColors:[{name:'Красный',count:8,hex:'#ff0000'},{name:'Жёлтый',count:3,hex:'#ffff00'},{name:'Синий',count:2,hex:'#0066ff'},{name:'Белый',count:1,hex:'#ffffff'},{name:'Розовый',count:1,hex:'#ff69b4'},{name:'Серый',count:1,hex:'#808080'},{name:'Оранжевый',count:1,hex:'#ff8800'},{name:'Зелёный',count:1,hex:'#00cc00'},{name:'Сине-Фиолетовый',count:1,hex:'#4b0082'},{name:'Тёмно-Синий',count:1,hex:'#003366'}],style:'🎄 Макс любит выбирать красный цвет (8 раз!), что делает его самым «горячим» гонщиком сезона. Он также часто выбирает жёлтый — цвет лидера. ❄️',disciplines:{
     drag:{best:{time:'00:18.10, 00:19.26',car:'Western Reever, Pfister Comet SR',seria:'5, 11'},worst:{time:'00:30.26',car:'Dundreary Virgo Classic Custom',seria:1}},
-    kart:{best:{time:'01:24.18',car:'Progen Emerus',seria:17},worst:{time:'НФ, 01:47.77',car:'Pfister Comet SR, Weeny Issi',seria:'11, 14'}},
+    kart:{best:{time:'01:21.15, 01:24.18',car:'Maxwell Vagrant, Progen Emerus',seria:'9, 17'},worst:{time:'НФ, 01:47.77',car:'Pfister Comet SR, Weeny Issi',seria:'11, 14'}},
     ferma:{best:{time:'01:27.11',car:'Dundreary Virgo Classic Custom',seria:1},worst:{time:'02:04.11',car:'Karin Rusty Rebel',seria:2}},
     mud:{best:{time:'01:11.18, 01:14.01',car:'Western Reever, Canis Freecrawler',seria:'5, 4'},worst:{time:'01:47.10',car:'Canis Freecrawler',seria:4}},
     derby:{best:{time:'5 побед',car:'Canis Freecrawler, Karin Everon, Imponte Dukes, Mammoth Patriot',seria:'4, 12, 15, 18, 20',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.20',car:'Ubermacht Sentinel Classic',seria:3,worstLabel:'💀 Самый быстрый вылет ❄️'}},
@@ -1015,7 +1019,7 @@ max:{name:'Макс',color:'max',bgImage:'max-bg.png',image:'max-char.png',point
 }},
 yarik:{name:'Ярик',color:'yarik',bgImage:'yarik-bg.png',image:'yarik-char.png',points:38,spent:'4 458 500 $',expensiveCar:'Bravado Bison',expensivePrice:'498 000 $',expensiveSeriya:2,cheapCar:'Western Rampant Rocket',cheapPrice:'76 000 $',cheapSeriya:1,places:{first:60,second:51,third:50,fourth:58},seriesPlaces:{first:4,second:5,third:4,fourth:6},playerColors:[{name:'Жёлтый',count:4,hex:'#ffff00'},{name:'Красный',count:3,hex:'#ff0000'},{name:'Оранжевый',count:3,hex:'#ff8800'},{name:'Белый',count:2,hex:'#ffffff'},{name:'Лайм',count:1,hex:'#ccff00'},{name:'Чёрный',count:2,hex:'#000000'},{name:'Синий',count:1,hex:'#0066ff'},{name:'Голубой',count:1,hex:'#00ccff'},{name:'Серый',count:1,hex:'#808080'},{name:'Тёмно-Синий',count:1,hex:'#003366'}],style:'🎄 Ярик любит выбирать разные цвета — он перепробовал больше всех оттенков (10!). Это отражает его хаотичный стиль игры. ❄️',disciplines:{
     drag:{best:{time:'00:21.27',car:'Maxwell Vagrant',seria:9},worst:{time:'00:31.25',car:'Grotti Brioso 300',seria:18}},
-    kart:{best:{time:'01:21.25',car:'Maxwell Vagrant',seria:9},worst:{time:'НФ, 01:50.12',car:'Overflod Entity XF, Grotti Brioso 300',seria:'13, 18'}},
+    kart:{best:{time:'01:21.25, 01:24.18',car:'Maxwell Vagrant, Progen Emerus',seria:'9, 17'},worst:{time:'НФ, 01:50.12',car:'Overflod Entity XF, Grotti Brioso 300',seria:'13, 18'}},
     ferma:{best:{time:'01:17.14, 01:39.27',car:'Western Rampant Rocket, Declasse Walton L35',seria:'1, 3'},worst:{time:'02:20.18',car:'Bravado Bison',seria:2}},
     mud:{best:{time:'01:09.00',car:'Maxwell Vagrant',seria:9},worst:{time:'01:50.20',car:'Grotti Brioso 300',seria:18}},
     derby:{best:{time:'2 победы',car:'Declasse Walton L35, Albany Manana',seria:'3, 7',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.00',car:'Dinka Sugoi',seria:17,worstLabel:'💀 Самый быстрый вылет ❄️'}},
