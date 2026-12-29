@@ -10,12 +10,10 @@ body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background-color
 .snowflakes { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999; overflow:hidden; }
 .snowflake { position:absolute; top:-20px; color:#fff; text-shadow:0 0 5px rgba(255,255,255,0.8); animation:fall linear infinite; user-select:none; }
 @keyframes fall { 0%{transform:translateY(-20px) translateX(0) rotate(0deg);opacity:1;} 25%{transform:translateY(25vh) translateX(15px) rotate(90deg);} 50%{transform:translateY(50vh) translateX(-15px) rotate(180deg);} 75%{transform:translateY(75vh) translateX(15px) rotate(270deg);} 100%{transform:translateY(110vh) translateX(-15px) rotate(360deg);opacity:0.3;} }
-
-/* ===== ШАПКА С МАРШРУТОМ ===== */
-header { background:linear-gradient(135deg,#ff0055,#7a00ff); text-align:center; padding:50px 20px; box-shadow:0 4px 15px rgba(255,0,85,0.4); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:30px; }
-.header-route { flex-shrink:0; width:180px; height:80px; }
+header { background:linear-gradient(135deg,#ff0055,#7a00ff); text-align:center; padding:50px 20px; box-shadow:0 4px 15px rgba(255,0,85,0.4); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:20px; }
+.header-route { flex-shrink:0; width:280px; height:120px; }
 .header-route svg { width:100%; height:100%; }
-.header-route-path { fill:none; stroke:#fff; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px #fff); stroke-dasharray:500; stroke-dashoffset:500; animation:drawHeaderRoute 4s ease-in-out infinite; }
+.header-route-path { fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px #fff); stroke-dasharray:500; stroke-dashoffset:500; animation:drawHeaderRoute 4s ease-in-out infinite; }
 @keyframes drawHeaderRoute { 0%{stroke-dashoffset:500;opacity:0;} 10%{opacity:1;} 50%{stroke-dashoffset:0;opacity:1;} 80%{stroke-dashoffset:0;opacity:1;} 95%{opacity:0;} 100%{stroke-dashoffset:500;opacity:0;} }
 .header-text { flex:1; }
 header::before { content:'🎄 ❄️ 🎅 ❄️ 🎄'; position:absolute; top:10px; left:50%; transform:translateX(-50%); font-size:1.5rem; letter-spacing:20px; opacity:0.8; animation:twinkle 2s ease-in-out infinite; }
@@ -24,7 +22,6 @@ header::after { content:'🎁 ❄️ ⛄ ❄️ 🎁'; position:absolute; bottom
 header h1 { font-size:3.5rem; text-transform:uppercase; letter-spacing:4px; text-shadow:3px 3px 0 #000; animation:glow 2s ease-in-out infinite alternate; margin-top:20px; }
 @keyframes glow { from{text-shadow:3px 3px 0 #000,0 0 10px #ff0055;} to{text-shadow:3px 3px 0 #000,0 0 20px #ff0055,0 0 30px #ff0055,0 0 40px #00ff88;} }
 header p { font-size:1.3rem; opacity:0.9; margin-top:10px; font-style:italic; }
-
 .tabs-nav { display:flex; justify-content:center; gap:15px; background:#151515; padding:15px; position:sticky; top:0; z-index:500; border-bottom:2px solid #333; flex-wrap:wrap; }
 .tab-btn { background:#1a1a1a; color:#888; border:2px solid #333; padding:12px 30px; border-radius:30px; font-size:1.1rem; font-weight:bold; cursor:pointer; transition:all .3s; text-transform:uppercase; }
 .tab-btn:hover { color:#fff; border-color:#ff0055; }
@@ -35,6 +32,35 @@ header p { font-size:1.3rem; opacity:0.9; margin-top:10px; font-style:italic; }
 .container { max-width:1400px; margin:0 auto; padding:30px 20px; }
 section { margin-bottom:60px; }
 h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size:2.2rem; text-transform:uppercase; margin-bottom:30px; }
+
+/* ===== ВКЛАДКА ОБРАЩЕНИЯ И РЕАКЦИЙ ===== */
+.message-card { background:linear-gradient(135deg,#1a1a2e,#16213e); border:3px solid #ffcc00; border-radius:20px; padding:40px; margin-bottom:40px; box-shadow:0 0 40px rgba(255,204,0,0.2); position:relative; overflow:hidden; }
+.message-card::before { content:'🎄'; position:absolute; top:20px; left:20px; font-size:3rem; opacity:0.3; }
+.message-card::after { content:'❄️'; position:absolute; bottom:20px; right:20px; font-size:3rem; opacity:0.3; }
+.message-title { color:#ffcc00; font-size:2rem; font-weight:bold; margin-bottom:20px; text-align:center; text-shadow:0 0 20px rgba(255,204,0,0.5); }
+.message-text { color:#fff; font-size:1.1rem; line-height:1.8; text-align:center; font-style:italic; }
+.message-text p { margin-bottom:15px; }
+.message-signature { color:#ff0055; font-size:1.2rem; font-weight:bold; text-align:right; margin-top:20px; font-style:normal; }
+
+.reactions-container { background:#1a1a1a; border-radius:20px; padding:30px; margin-bottom:40px; border:2px solid #333; }
+.reactions-title { color:#ffcc00; font-size:1.5rem; font-weight:bold; margin-bottom:20px; text-align:center; }
+.reactions-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:15px; }
+.reaction-btn { background:#0f0f0f; border:2px solid #333; border-radius:15px; padding:20px 10px; cursor:pointer; transition:all .3s; text-align:center; position:relative; }
+.reaction-btn:hover { transform:scale(1.1); border-color:#ffcc00; box-shadow:0 0 20px rgba(255,204,0,0.3); }
+.reaction-btn:active { transform:scale(0.95); }
+.reaction-emoji { font-size:2.5rem; display:block; margin-bottom:8px; }
+.reaction-count { color:#fff; font-size:1.2rem; font-weight:bold; }
+.reaction-btn.clicked { animation:reactionPop 0.4s ease; }
+@keyframes reactionPop { 0%{transform:scale(1);} 50%{transform:scale(1.2);} 100%{transform:scale(1);} }
+
+.contacts-container { background:linear-gradient(135deg,#1a1a2e,#2a1a3e); border-radius:20px; padding:30px; border:3px solid #ff0055; box-shadow:0 0 30px rgba(255,0,85,0.3); }
+.contacts-title { color:#ffcc00; font-size:1.5rem; font-weight:bold; margin-bottom:20px; text-align:center; }
+.contacts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.contact-item { background:#0f0f0f; border-radius:12px; padding:20px; text-align:center; border:2px solid #333; transition:all .3s; text-decoration:none; color:#fff; display:block; }
+.contact-item:hover { border-color:#ff0055; transform:translateY(-5px); box-shadow:0 10px 25px rgba(255,0,85,0.3); }
+.contact-icon { font-size:2.5rem; margin-bottom:10px; }
+.contact-name { color:#ffcc00; font-size:1.1rem; font-weight:bold; margin-bottom:5px; }
+.contact-link { color:#888; font-size:0.9rem; word-break:break-all; }
 
 .championship-status { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-bottom:50px; }
 .status-card { padding:30px; border-radius:15px; text-align:center; position:relative; overflow:hidden; transition:all .3s; }
@@ -285,15 +311,14 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 .pedestal-step.fourth { background:linear-gradient(180deg,#888,#555); height:70px; }
 .pedestal-step.fourth .step-label { background:rgba(0,0,0,0.3); border-radius:4px; }
 .wins-list { display:flex; flex-direction:column; gap:12px; margin-top:20px; }
-.win-item { background:#1a1a1a; border-radius:10px; padding:15px 20px; border:2px solid #333; border-left:4px solid #ffcc00; transition:all .3s; display:flex; align-items:center; gap:15px; }
+.win-item { background:#1a1a1a; border-radius:10px; padding:12px 15px; border:2px solid #333; border-left:4px solid #ffcc00; transition:all .3s; display:grid; grid-template-columns:180px 1fr 60px; gap:12px; align-items:center; }
 .win-item:hover { border-color:#ffcc00; transform:translateX(3px); box-shadow:0 4px 15px rgba(255,204,0,0.2); }
-.win-item .win-disc { color:#ffcc00; font-weight:bold; font-size:1rem; min-width:180px; }
-.win-item .win-bar-container { flex:1; height:24px; background:#0f0f0f; border-radius:12px; overflow:hidden; position:relative; }
-.win-item .win-bar { height:100%; background:linear-gradient(90deg,#ff0055,#ffcc00); border-radius:12px; transition:width 1s ease-out; display:flex; align-items:center; justify-content:flex-end; padding-right:10px; }
-.win-item .win-count { color:#fff; font-size:0.9rem; font-weight:bold; text-shadow:1px 1px 2px rgba(0,0,0,0.8); white-space:nowrap; }
+.win-item .win-disc { color:#ffcc00; font-weight:bold; font-size:0.95rem; }
+.win-item .win-bar-container { height:22px; background:#0f0f0f; border-radius:11px; overflow:hidden; position:relative; }
+.win-item .win-bar { height:100%; background:linear-gradient(90deg,#ff0055,#ffcc00); border-radius:11px; transition:width 1s ease-out; min-width:0; }
+.win-item .win-count { color:#fff; font-size:1.1rem; font-weight:bold; text-align:right; text-shadow:1px 1px 2px rgba(0,0,0,0.8); }
+.win-item .win-count.zero { color:#ff0055; }
 .no-results { text-align:center; padding:40px; color:#666; font-size:1.1rem; font-style:italic; }
-
-/* ===== УГАДАЙ КТО ===== */
 .guess-container { display:grid; grid-template-columns:1fr 300px; gap:30px; align-items:start; }
 .guess-card { background:linear-gradient(135deg,#1a1a2e,#16213e); border:3px solid #ffcc00; border-radius:15px; padding:30px; box-shadow:0 0 30px rgba(255,204,0,0.2); }
 .guess-series { color:#ff0055; font-size:1.1rem; font-weight:bold; margin-bottom:15px; text-transform:uppercase; letter-spacing:2px; }
@@ -315,7 +340,6 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 .guess-score h3 { color:#ffcc00; text-align:center; margin-bottom:20px; font-size:1.3rem; }
 .score-item { background:#0f0f0f; padding:15px; border-radius:10px; margin-bottom:10px; text-align:center; font-size:1.1rem; }
 .score-item span { font-weight:bold; color:#ffcc00; font-size:1.3rem; }
-
 .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); z-index:1000; overflow-y:auto; }
 .modal.active { display:block; animation:fadeIn .3s; }
 @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
@@ -369,8 +393,8 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 .player-style h4 { color:#ffcc00; margin-bottom:10px; font-size:1.1rem; } .player-style p { color:#ccc; font-size:1rem; line-height:1.5; }
 @media (max-width:1400px){ .races-layout{grid-template-columns:200px 1fr 460px; gap:15px;} }
 @media (max-width:1100px){ .races-layout{grid-template-columns:1fr;} .races-controls{flex-direction:row;flex-wrap:wrap;justify-content:center;position:static;} .disc-btn{padding:10px 14px;font-size:0.85rem;} .race-stats-sidebar{position:static;} .map-container{max-width:100%;} .race-title-box{position:relative;top:auto;left:auto;max-width:100%;width:100%;margin-bottom:10px;} .map-container{display:flex;flex-direction:column;} .guess-container{grid-template-columns:1fr;} .guess-score{position:static;} }
-@media (max-width:900px){ .championship-status,.car-showcase,.car-categories-grid,.pedestals-row{grid-template-columns:1fr;} .disciplines-grid{grid-template-columns:1fr;} .discipline-card.full-width{grid-template-columns:1fr;} .discipline-card.full-width.centered > div{grid-template-columns:1fr;} .race-stats-sidebar{grid-template-columns:1fr;} header h1{font-size:2rem;} .modal-header{height:400px;} .modal-header-overlay h2{font-size:2rem;} .places-grid{grid-template-columns:repeat(2,1fr);} .tab-btn{padding:10px 20px;font-size:0.9rem;} .songs-stats-grid{grid-template-columns:repeat(2,1fr);} .facts-grid{grid-template-columns:1fr;} .filter-row{justify-content:center;} .guess-buttons{grid-template-columns:repeat(2,1fr);} .header-route{display:none;} }
-@media (max-width:480px){ .songs-stats-grid{grid-template-columns:1fr;} }
+@media (max-width:900px){ .championship-status,.car-showcase,.car-categories-grid,.pedestals-row{grid-template-columns:1fr;} .disciplines-grid{grid-template-columns:1fr;} .discipline-card.full-width{grid-template-columns:1fr;} .discipline-card.full-width.centered > div{grid-template-columns:1fr;} .race-stats-sidebar{grid-template-columns:1fr;} header h1{font-size:2rem;} .modal-header{height:400px;} .modal-header-overlay h2{font-size:2rem;} .places-grid{grid-template-columns:repeat(2,1fr);} .tab-btn{padding:10px 20px;font-size:0.9rem;} .songs-stats-grid{grid-template-columns:repeat(2,1fr);} .facts-grid{grid-template-columns:1fr;} .filter-row{justify-content:center;} .guess-buttons{grid-template-columns:repeat(2,1fr);} .header-route{display:none;} .win-item{grid-template-columns:1fr; gap:6px;} .win-item .win-count{text-align:left;} .reactions-grid{grid-template-columns:repeat(4,1fr);} .contacts-grid{grid-template-columns:1fr;} }
+@media (max-width:480px){ .songs-stats-grid{grid-template-columns:1fr;} .reactions-grid{grid-template-columns:repeat(3,1fr);} }
 </style>
 </head>
 <body>
@@ -379,7 +403,7 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 
 <header>
 <div class="header-route">
-<svg viewBox="269.9 167.9 152.2 84.2" preserveAspectRatio="xMidYMid meet">
+<svg viewBox="200 150 250 120" preserveAspectRatio="xMidYMid meet">
 <path class="header-route-path" d="M 270 226 L 278 228 L 289 231 L 295 240 L 303 244 L 315 243 L 325 238 L 332 238 L 339 236 L 351 239 L 361 234 L 365 235 L 370 234 L 387 239 L 390 239 L 395 243 L 403 250 L 414 252 L 422 246 L 412 239 L 409 232 L 399 225 L 392 223 L 386 227 L 381 224 L 375 226 L 369 221 L 364 225 L 343 222 L 340 217 L 333 219 L 329 213 L 321 217 L 317 215 L 322 211 L 312 208 L 298 208 L 292 200 L 298 191 L 302 184 L 297 186 L 290 183 L 292 179 L 295 175 L 294 168 L 294 168" />
 </svg>
 </div>
@@ -397,6 +421,7 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <button class="tab-btn" onclick="openTab(event,'punishments')">😈 Наказания</button>
 <button class="tab-btn" onclick="openTab(event,'songs')">🎵 Песни</button>
 <button class="tab-btn" onclick="openTab(event,'guess')">🎯 Угадай кто</button>
+<button class="tab-btn" onclick="openTab(event,'feedback')">💬 Обратная связь</button>
 </nav>
 
 <div class="container">
@@ -404,20 +429,20 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <!-- ГЛАВНАЯ -->
 <div class="tab-content active" id="main">
 <section class="championship-status">
-<div class="status-card winner"><div class="icon">👑</div><div class="sparkle-dots"></div><h2>🎄 Лидер Чемпионата</h2><div class="name">Макс</div><div class="prize">🎁 Претендент на 300 000 ₽</div><p style="margin-top:10px;font-size:1.1rem;">45 очков ⭐</p></div>
-<div class="status-card loser"><div class="icon">💀</div><div class="tattoo-dots-container"><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div></div><h2>❄️ Аутсайдер чемпионата</h2><div class="name">Ярик</div><div class="prize">🎄 Скорее всего набьёт татуировку</div><p style="margin-top:10px;font-size:1.1rem;">37 очков</p></div>
+<div class="status-card winner"><div class="icon">👑</div><div class="sparkle-dots"></div><h2>🎄 Лидер Чемпионата</h2><div class="name">Макс</div><div class="prize">🎁 Претендент на 300 000 ₽</div><p style="margin-top:10px;font-size:1.1rem;">65 очков ⭐</p></div>
+<div class="status-card loser"><div class="icon">💀</div><div class="tattoo-dots-container"><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div><div class="tattoo-dot"></div></div><h2>❄️ Аутсайдеры чемпионата</h2><div class="name">Ярик и Саня</div><div class="prize">🎄 Кто-то из них набьёт тату</div><p style="margin-top:10px;font-size:1.1rem;">по 60 очков</p></div>
 </section>
 <section><h2>🎄 Общая Статистика</h2>
 <div class="stats-grid">
-<div class="stat-card"><h3>🎁 Всего выпусков</h3><p>19</p></div>
-<div class="stat-card"><h3>❄️ Проехали</h3><p>1000.4 км</p></div>
-<div class="stat-card"><h3>⛄ Общее время выпусков</h3><p>24:00:56</p><div class="sub-divider"></div><div class="sub-line">🎄 Самый длинный:<span>1:29:11 — Серия 2</span></div><div class="sub-line">❄️ Самый короткий:<span>0:27:25 — Серия 16</span></div></div>
+<div class="stat-card"><h3>🎁 Всего выпусков</h3><p>20</p></div>
+<div class="stat-card"><h3>❄️ Проехали</h3><p>1062.5 км</p></div>
+<div class="stat-card"><h3>⛄ Общее время выпусков</h3><p>25:02:20</p><div class="sub-divider"></div><div class="sub-line">🎄 Самый длинный:<span>1:29:11 — Серия 2</span></div><div class="sub-line">❄️ Самый короткий:<span>0:27:25 — Серия 16</span></div></div>
 <div class="stat-card"><h3>🎅 Всего просмотров</h3><p>6 755 000</p><div class="sub-divider"></div><div class="sub-line">🎁 Самый просматриваемый:<span>534 000 — Серия 9</span></div></div>
 <div class="stat-card"><h3>⭐ Всего лайков</h3><p>319 500</p><div class="sub-divider"></div><div class="sub-line">🎄 Самый залайканный:<span>34 000 — Серия 14</span></div></div>
 </div></section>
 <section><h2>🎅 Статистика выхода серий</h2>
 <div class="stats-grid">
-<div class="stat-card"><h3>❄️ Период выхода</h3><p style="font-size:1.3rem;">10 апреля — 17 декабря 2026</p><div class="sub-divider"></div><div class="sub-line"><span>🎄 8 месяцев и 7 дней</span></div></div>
+<div class="stat-card"><h3>❄️ Период выхода</h3><p style="font-size:1.3rem;">10 апреля — 29 декабря 2026</p><div class="sub-divider"></div><div class="sub-line"><span>🎄 8 месяцев и 19 дней</span></div></div>
 <div class="stat-card"><h3>🎁 Самый частый день</h3><p style="font-size:1.5rem;">📆 Пятница</p><div class="sub-divider"></div><div class="sub-line"><span>❄️ 5 серий вышло в пятницу</span></div></div>
 <div class="stat-card"><h3>⚡ Самый короткий промежуток</h3><div class="centered-text"><p style="font-size:1.5rem;">⚡ 2 дня</p><div class="sub-divider"></div><div class="sub-line"><span>🎄 Серия 15 → 16<br>(24 → 26 ноября)</span></div></div></div>
 <div class="stat-card"><h3>🐢 Самый долгий промежуток</h3><div class="centered-text"><p style="font-size:1.5rem;">🐢 44 дня</p><div class="sub-divider"></div><div class="sub-line"><span>❄️ Серия 2 → 3<br>(29 апреля → 12 июня)</span></div></div></div>
@@ -438,13 +463,14 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <div class="special-chip"><div class="ep-num">🎄 Серия 13</div><div class="ep-title">📦 Тачки из кейсов</div></div>
 <div class="special-chip"><div class="ep-num">❄️ Серия 15</div><div class="ep-title">🏁 Гонки на скилл</div></div>
 <div class="special-chip"><div class="ep-num">🎁 Серия 16</div><div class="ep-title">🎁 Битва за очко в кейсах</div></div>
+<div class="special-chip"><div class="ep-num">⭐ Серия 20</div><div class="ep-title">🚗 На жигулях</div></div>
 </div></section>
 <section><h2>🏆 Участники Чемпионата</h2>
 <div class="participants-grid">
-<div class="participant-card sanya" onclick="openModal('sanya')"><img src="sanya-main.png" alt="Булкин"><div class="participant-info"><h3>🎄 Александр Булкин</h3><p class="points">Очки: 38 ⭐</p></div></div>
-<div class="participant-card max" onclick="openModal('max')"><img src="max-main.png" alt="Макс"><div class="participant-info"><h3>👑 Макс</h3><p class="points">Очки: 45 🎁</p></div></div>
-<div class="participant-card yarik" onclick="openModal('yarik')"><img src="yarik-main.png" alt="Ярик"><div class="participant-info"><h3>❄️ Ярик</h3><p class="points">Очки: 37</p></div></div>
-<div class="participant-card kirvl" onclick="openModal('kirvl')"><img src="kirvl-main.png" alt="Кирвл"><div class="participant-info"><h3>🎅 Кирвл</h3><p class="points">Очки: 41 ⭐</p></div></div>
+<div class="participant-card sanya" onclick="openModal('sanya')"><img src="sanya-main.png" alt="Булкин"><div class="participant-info"><h3>🎄 Александр Булкин</h3><p class="points">Очки: 60 ⭐</p></div></div>
+<div class="participant-card max" onclick="openModal('max')"><img src="max-main.png" alt="Макс"><div class="participant-info"><h3>👑 Макс</h3><p class="points">Очки: 65 🎁</p></div></div>
+<div class="participant-card yarik" onclick="openModal('yarik')"><img src="yarik-main.png" alt="Ярик"><div class="participant-info"><h3>❄️ Ярик</h3><p class="points">Очки: 60</p></div></div>
+<div class="participant-card kirvl" onclick="openModal('kirvl')"><img src="kirvl-main.png" alt="Кирвл"><div class="participant-info"><h3>🎅 Кирвл</h3><p class="points">Очки: 61 ⭐</p></div></div>
 </div></section>
 </div>
 
@@ -452,31 +478,32 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <div class="tab-content" id="cars">
 <section><h2>🎄 Категории машин</h2>
 <div class="car-categories-grid">
-<div class="car-category-card buckets"><div class="cat-icon">🗑️</div><div class="cat-name">Вёдра</div><div class="cat-count">6</div><div class="cat-desc">❄️ серий с дешёвыми тачками</div></div>
+<div class="car-category-card buckets"><div class="cat-icon">🗑️</div><div class="cat-name">Вёдра</div><div class="cat-count">7</div><div class="cat-desc">❄️ серий с дешёвыми тачками</div></div>
 <div class="car-category-card middle"><div class="cat-icon">🚙</div><div class="cat-name">Мидл класс</div><div class="cat-count">4</div><div class="cat-desc">🎁 серии со средними машинами</div></div>
 <div class="car-category-card major"><div class="cat-icon">💎</div><div class="cat-name">Мажорские тачки</div><div class="cat-count">3</div><div class="cat-desc">⭐ серии с дорогими машинами</div></div>
 </div></section>
 <section><h2>🎨 Популярные цвета машин</h2>
 <div class="colors-stats">
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ff0000,#ff4444);" data-width="100"><span class="color-bar-name">🎄 Красный (чаще всего выбирал Макс — 8 раз)</span><span class="color-bar-count">17 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ffff00,#ffff66);" data-width="59"><span class="color-bar-name">❄️ Жёлтый (чаще всего Ярик — 4 раза)</span><span class="color-bar-count">10 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ff0000,#ff4444);" data-width="100"><span class="color-bar-name">🎄 Красный</span><span class="color-bar-count">17 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ffff00,#ffff66);" data-width="59"><span class="color-bar-name">❄️ Жёлтый</span><span class="color-bar-count">10 раз</span></div></div></div>
 <div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#0066ff,#4488ff);" data-width="35"><span class="color-bar-name">🎁 Синий</span><span class="color-bar-count">6 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#000000,#333333);" data-width="29"><span class="color-bar-name">⚫ Чёрный (был популярен до запрета)</span><span class="color-bar-count">5 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#808080,#a0a0a0);" data-width="29"><span class="color-bar-name">🎅 Серый (чаще всего Кирвл — 3 раза)</span><span class="color-bar-count">5 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ff8800,#ffaa44);" data-width="24"><span class="color-bar-name">⭐ Оранжевый (чаще всего Ярик — 3 раза)</span><span class="color-bar-count">4 раза</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#000000,#333333);" data-width="29"><span class="color-bar-name">⚫ Чёрный</span><span class="color-bar-count">5 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#808080,#a0a0a0);" data-width="29"><span class="color-bar-name">🎅 Серый</span><span class="color-bar-count">5 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ff8800,#ffaa44);" data-width="24"><span class="color-bar-name">⭐ Оранжевый</span><span class="color-bar-count">4 раза</span></div></div></div>
 <div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ffffff,#cccccc);" data-width="24"><span class="color-bar-name">❄️ Белый</span><span class="color-bar-count">4 раза</span></div></div></div>
 <div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#003366,#005599);" data-width="24"><span class="color-bar-name">🎄 Тёмно-Синий</span><span class="color-bar-count">4 раза</span></div></div></div>
 <div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ff69b4,#ff99cc);" data-width="12"><span class="color-bar-name">🎁 Розовый</span><span class="color-bar-count">2 раза</span></div></div></div>
 <div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ccff00,#ddff66);" data-width="12"><span class="color-bar-name">⭐ Лайм</span><span class="color-bar-count">2 раза</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#00cc00,#44ee44);" data-width="18"><span class="color-bar-name">🎄 Зелёный (только Саня и Макс)</span><span class="color-bar-count">3 раза</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#00ccff,#66ddff);" data-width="18"><span class="color-bar-name">❄️ Голубой (Саня и Ярик)</span><span class="color-bar-count">3 раза</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#0abab5,#5dd4d0);" data-width="6"><span class="color-bar-name">🎁 Тифани (только Саня, серия 2)</span><span class="color-bar-count">1 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#a8e063,#c8f083);" data-width="6"><span class="color-bar-name">⭐ Салатовый (только Саня, серия 9)</span><span class="color-bar-count">1 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#d2b48c,#e2c49c);" data-width="6"><span class="color-bar-name">🎅 Бежевый (только Саня, серия 15)</span><span class="color-bar-count">1 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ffaa00,#ffcc44);" data-width="6"><span class="color-bar-name">🎄 Оранжево-жёлтый (только Кирвл, серия 13)</span><span class="color-bar-count">1 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#800080,#a020a0);" data-width="6"><span class="color-bar-name">❄️ Фиолетовый (только Кирвл, серия 17)</span><span class="color-bar-count">1 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#4b0082,#6b20a2);" data-width="6"><span class="color-bar-name">🎁 Тёмно-Фиолетовый (только Кирвл, серия 19)</span><span class="color-bar-count">1 раз</span></div></div></div>
-<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#3a0088,#5a20a8);" data-width="6"><span class="color-bar-name">⭐ Сине-Фиолетовый (только Макс, серия 19)</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#00cc00,#44ee44);" data-width="18"><span class="color-bar-name">🎄 Зелёный</span><span class="color-bar-count">3 раза</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#00ccff,#66ddff);" data-width="18"><span class="color-bar-name">❄️ Голубой</span><span class="color-bar-count">3 раза</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#0abab5,#5dd4d0);" data-width="6"><span class="color-bar-name">🎁 Тифани</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#a8e063,#c8f083);" data-width="6"><span class="color-bar-name">⭐ Салатовый</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#d2b48c,#e2c49c);" data-width="6"><span class="color-bar-name">🎅 Бежевый</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#ffaa00,#ffcc44);" data-width="6"><span class="color-bar-name">🎄 Оранжево-жёлтый</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#800080,#a020a0);" data-width="6"><span class="color-bar-name">❄️ Фиолетовый</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#4b0082,#6b20a2);" data-width="6"><span class="color-bar-name">🎁 Тёмно-Фиолетовый</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#3a0088,#5a20a8);" data-width="6"><span class="color-bar-name">⭐ Сине-Фиолетовый</span><span class="color-bar-count">1 раз</span></div></div></div>
+<div class="color-bar-item"><div class="color-bar-container"><div class="color-bar-fill" style="background:linear-gradient(90deg,#444444,#666666);" data-width="6"><span class="color-bar-name">🎄 Тёмно-Серый</span><span class="color-bar-count">1 раз</span></div></div></div>
 </div></section>
 <section><h2>💎 Рекорды цен</h2>
 <div class="car-showcase">
@@ -646,6 +673,7 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <div class="punishment-card"><div class="p-series">❄️ Серия 17</div><div class="p-text">Пересчитать количество крупинок гречки на видео и зачитать результат вслух. Посмотрела весь часовой видос. Очень понравился фильм, сюжет захватывает</div><div class="p-who">🎁 Выполнял: <strong>Ярик</strong></div></div>
 <div class="punishment-card"><div class="p-series">⭐ Серия 18</div><div class="p-text">В общественном транспорте очень громко и странно реагировать на проигрыш в мобильной игре</div><div class="p-who">🎄 Выполнял: <strong>Ярик</strong></div></div>
 <div class="punishment-card"><div class="p-series">🎅 Серия 19</div><div class="p-text">Сделать полноценный мейкап и ходить с ним всю следующую серию</div><div class="p-who">❄️ Выполнял: <strong>Кирвл</strong></div></div>
+<div class="punishment-card" style="border-left-color:#00ff88;"><div class="p-series">🏆 Серия 20</div><div class="p-text">Одеться в тёплую зимнюю одежду и перчатки, и так играть в чемпионате</div><div class="p-who">🎄 Выполнит: <strong>Саня</strong> ⭐</div></div>
 </div></section>
 </div>
 
@@ -665,8 +693,8 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 <div class="fact-card"><div class="fact-icon">🎁</div><div class="fact-title">⭐ Самая популярная песня</div><div class="fact-text">🎄 <strong>«Франсе»</strong> от Voskresenskii — <strong>4 раза</strong> (включая каверы) ❄️</div></div>
 <div class="fact-card"><div class="fact-icon">🎬</div><div class="fact-title">🎅 Самый музыкальный выпуск</div><div class="fact-text">⭐ <strong>Серия 14</strong> — <strong>8 песен</strong> за один выпуск! 🎄</div><div class="fact-note">🎁 Потому что Саня пил компотик 🍹❄️</div></div>
 <div class="fact-card"><div class="fact-icon">🎷</div><div class="fact-title">❄️ Рекордсмен по джаззу</div><div class="fact-text">🎄 <strong>Кирвл</strong> — <strong>9 раз</strong> играл джазз ⭐</div></div>
-<div class="fact-card"><div class="fact-icon">📅</div><div class="fact-title">🎅 Серии без музыки</div><div class="fact-text">❄️ Только <strong>Серия 1</strong> и <strong>16</strong> (битва за очко) 🎁</div></div>
-<div class="fact-card"><div class="fact-icon">🎵</div><div class="fact-title">⭐ Всего песен за сезон</div><div class="fact-text">🎄 <strong>40 песен</strong> за 19 серий ❄️</div></div>
+<div class="fact-card"><div class="fact-icon">📅</div><div class="fact-title">🎅 Серии без музыки</div><div class="fact-text">❄️ Только <strong>Серия 1</strong>, <strong>16</strong> (битва за очко) и <strong>20</strong> 🎁</div></div>
+<div class="fact-card"><div class="fact-icon">🎵</div><div class="fact-title">⭐ Всего песен за сезон</div><div class="fact-text">🎄 <strong>40 песен</strong> за 20 серий ❄️</div></div>
 </div></section>
 <section><h2>📜 Список песен 🎅</h2>
 <div class="filters-container">
@@ -718,6 +746,81 @@ h2 { color:#ffcc00; border-bottom:3px solid #333; padding-bottom:15px; font-size
 </section>
 </div>
 
+<!-- ОБРАТНАЯ СВЯЗЬ -->
+<div class="tab-content" id="feedback">
+<section>
+<h2>💬 Обратная связь 🎄</h2>
+
+<div class="message-card">
+<div class="message-title">🎄 Дорогие друзья! ❄️</div>
+<div class="message-text">
+<p>Спасибо, что заглянули на сайт! 🎁</p>
+<p>Пришлось приложить немало усилий, чтобы осуществить эту задумку. Рубрика «Великие гонки» безумно интересная, и этот год подарил нам возможность наблюдать за захватывающей схваткой в чемпионате. 🏆</p>
+<p>У меня не было явного фаворита — я просто кайфовала от просмотра, много смеялась и отлично провела время. 😊</p>
+<p>Надеюсь, что тату у проигравшего не станет его клеймом или чем-то нежеланным, а наоборот, будет напоминать о весёлых временах, проведённых за этой рубрикой. Тем более, когда она перейдёт в GTA 6, в этом будет ещё больше смысла и истории! 🎮</p>
+<p>Желаю всем удачи в Новом году! Осуществляйте свои мечты! ⭐🎄</p>
+</div>
+<div class="message-signature">— С любовью, создатель сайта 💝</div>
+</div>
+
+<div class="reactions-container">
+<div class="reactions-title">🎄 Ваша реакция на сайт ❄️</div>
+<p style="color:#888; text-align:center; margin-bottom:20px;">Нажмите на эмодзи, чтобы оставить свою реакцию!</p>
+<div class="reactions-grid" id="reactionsGrid">
+<div class="reaction-btn" data-emoji="🏎️" onclick="handleReaction(this)">
+<span class="reaction-emoji">🏎️</span>
+<span class="reaction-count" id="count-🏎️">0</span>
+</div>
+<div class="reaction-btn" data-emoji="🏆" onclick="handleReaction(this)">
+<span class="reaction-emoji">🏆</span>
+<span class="reaction-count" id="count-🏆">0</span>
+</div>
+<div class="reaction-btn" data-emoji="😂" onclick="handleReaction(this)">
+<span class="reaction-emoji">😂</span>
+<span class="reaction-count" id="count-😂">0</span>
+</div>
+<div class="reaction-btn" data-emoji="❤️" onclick="handleReaction(this)">
+<span class="reaction-emoji">❤️</span>
+<span class="reaction-count" id="count-❤️">0</span>
+</div>
+<div class="reaction-btn" data-emoji="🔥" onclick="handleReaction(this)">
+<span class="reaction-emoji">🔥</span>
+<span class="reaction-count" id="count-🔥">0</span>
+</div>
+<div class="reaction-btn" data-emoji="👏" onclick="handleReaction(this)">
+<span class="reaction-emoji">👏</span>
+<span class="reaction-count" id="count-👏">0</span>
+</div>
+<div class="reaction-btn" data-emoji="😮" onclick="handleReaction(this)">
+<span class="reaction-emoji">😮</span>
+<span class="reaction-count" id="count-😮">0</span>
+</div>
+<div class="reaction-btn" data-emoji="🎉" onclick="handleReaction(this)">
+<span class="reaction-emoji">🎉</span>
+<span class="reaction-count" id="count-🎉">0</span>
+</div>
+</div>
+</div>
+
+<div class="contacts-container">
+<div class="contacts-title">🎄 Мои контакты ❄️</div>
+<div class="contacts-grid">
+<a href="https://www.youtube.com/@marishayel2710" target="_blank" class="contact-item">
+<div class="contact-icon">📺</div>
+<div class="contact-name">YouTube</div>
+<div class="contact-link">@marishayel2710</div>
+</a>
+<a href="https://www.twitch.tv/marishayel" target="_blank" class="contact-item">
+<div class="contact-icon">🎮</div>
+<div class="contact-name">Twitch</div>
+<div class="contact-link">marishayel</div>
+</a>
+</div>
+</div>
+
+</section>
+</div>
+
 </div>
 
 <!-- МОДАЛКА -->
@@ -757,6 +860,32 @@ function createSnowflakes() {
     }
 }
 createSnowflakes();
+
+// ===== СИСТЕМА РЕАКЦИЙ =====
+function loadReactions() {
+    const reactions = JSON.parse(localStorage.getItem('siteReactions') || '{}');
+    const emojis = ['🏎️', '🏆', '😂', '❤️', '🔥', '👏', '😮', '🎉'];
+    emojis.forEach(emoji => {
+        const count = reactions[emoji] || 0;
+        const countEl = document.getElementById(`count-${emoji}`);
+        if (countEl) countEl.textContent = count;
+    });
+}
+
+function handleReaction(btn) {
+    const emoji = btn.dataset.emoji;
+    const reactions = JSON.parse(localStorage.getItem('siteReactions') || '{}');
+    reactions[emoji] = (reactions[emoji] || 0) + 1;
+    localStorage.setItem('siteReactions', JSON.stringify(reactions));
+    
+    const countEl = document.getElementById(`count-${emoji}`);
+    countEl.textContent = reactions[emoji];
+    
+    btn.classList.add('clicked');
+    setTimeout(() => btn.classList.remove('clicked'), 400);
+}
+
+loadReactions();
 
 const disciplineStats = {
     longest: { title:'🔥 Самая длинная гонка (23.2 км)', subtitle:'🎄 Форсаж, туда-обратно ❄️', driver:'Макс и Кирвл', vehicle:'Weeny Issi Classic и Benefactor Glendale', vehicleLabel:'Машины:', time:'14:25.08', seria:7, statsTitle:'🏆 Лучшие результаты (парный заезд) 🎄', isDouble:true, hasSecondary:false, isDerby:false, bestImg:'best-longest.jpg', worst:{title:'💀 Худший заезд (парный) ❄️', driver:'Саня и Ярик', vehicle:'Albany Manana и Karin Asterope', vehicleLabel:'Машины:', time:'14:36.26', seria:7, isNF:false, seriaLabel:'Серия:'}, worstImg:'worst-longest.jpg' },
@@ -933,9 +1062,9 @@ function pluralize(count){ if(count===1) return 'раз'; if(count>=2&&count<=4)
 
 const winsData = {
     sanya: { drag:5, kart:4, ferma:1, mud:5, derby:6, forsaж:5, intermediate:18, great:2 },
-    max: { drag:8, kart:4, ferma:2, mud:6, derby:4, forsaж:8, intermediate:16, great:6 },
-    yarik: { drag:5, kart:2, ferma:3, mud:6, derby:2, forsaж:6, intermediate:16, great:7 },
-    kirvl: { drag:0, kart:2, ferma:0, mud:1, derby:6, forsaж:11, intermediate:22, great:3 }
+    max: { drag:8, kart:4, ferma:2, mud:7, derby:5, forsaж:9, intermediate:17, great:6 },
+    yarik: { drag:6, kart:2, ferma:3, mud:6, derby:2, forsaж:7, intermediate:16, great:7 },
+    kirvl: { drag:0, kart:3, ferma:0, mud:1, derby:6, forsaж:11, intermediate:25, great:4 }
 };
 const discNamesFull = {
     drag:'🏎️ Драг', kart:'🏁 Картинг', ferma:'🌾 8 на ферме', mud:'💨 Грязевые гонки',
@@ -943,7 +1072,7 @@ const discNamesFull = {
 };
 
 const participants={
-sanya:{name:'Александр Булкин',color:'sanya',bgImage:'sanya-bg.png',image:'sanya-char.png',points:38,spent:'3 913 999 $',expensiveCar:'Ocelot Pariah',expensivePrice:'501 000 $',expensiveSeriya:17,cheapCar:'Canis Mesa',cheapPrice:'84 000 $',cheapSeriya:4,places:{first:55,second:55,third:51,fourth:48},seriesPlaces:{first:4,second:6,third:5,fourth:4},playerColors:[{name:'Красный',count:4,hex:'#ff0000'},{name:'Чёрный',count:2,hex:'#000000'},{name:'Жёлтый',count:2,hex:'#ffff00'},{name:'Голубой',count:2,hex:'#00ccff'},{name:'Тёмно-Синий',count:2,hex:'#003366'},{name:'Зелёный',count:2,hex:'#00cc00'},{name:'Тифани',count:1,hex:'#0abab5'},{name:'Салатовый',count:1,hex:'#a8e063'},{name:'Бежевый',count:1,hex:'#d2b48c'},{name:'Синий',count:1,hex:'#0066ff'}],style:'🎄 Булкин любит выбирать яркие, агрессивные цвета — красный и жёлтый. Это говорит о его импульсивном стиле игры: он едет первым, рискует и не боится быть заметным. ❄️',disciplines:{
+sanya:{name:'Александр Булкин',color:'sanya',bgImage:'sanya-bg.png',image:'sanya-char.png',points:60,spent:'4 213 999 $',expensiveCar:'Ocelot Pariah',expensivePrice:'501 000 $',expensiveSeriya:17,cheapCar:'Canis Mesa',cheapPrice:'84 000 $',cheapSeriya:4,places:{first:55,second:59,third:54,fourth:51},seriesPlaces:{first:4,second:6,third:5,fourth:4},playerColors:[{name:'Красный',count:4,hex:'#ff0000'},{name:'Чёрный',count:2,hex:'#000000'},{name:'Жёлтый',count:2,hex:'#ffff00'},{name:'Голубой',count:2,hex:'#00ccff'},{name:'Тёмно-Синий',count:2,hex:'#003366'},{name:'Зелёный',count:2,hex:'#00cc00'},{name:'Тифани',count:1,hex:'#0abab5'},{name:'Салатовый',count:1,hex:'#a8e063'},{name:'Бежевый',count:1,hex:'#d2b48c'},{name:'Синий',count:1,hex:'#0066ff'},{name:'Белый',count:1,hex:'#ffffff'}],style:'🎄 Булкин любит выбирать яркие, агрессивные цвета — красный и жёлтый. Это говорит о его импульсивном стиле игры: он едет первым, рискует и не боится быть заметным. ❄️',disciplines:{
     drag:{best:{time:'00:21.05',car:'Ocelot Pariah',seria:17},worst:{time:'00:30.14',car:'Canis Mesa',seria:4}},
     kart:{best:{time:'01:20.09',car:'Overflod Imorgon',seria:9},worst:{time:'01:49.14, НФ',car:'Willard Faction, Dundreary Landstalker XL',seria:'8, 19'}},
     ferma:{best:{time:'01:35.01',car:'Dinka Double-T',seria:5},worst:{time:'02:26.00',car:'Declasse Drift Yosemite',seria:1}},
@@ -951,15 +1080,15 @@ sanya:{name:'Александр Булкин',color:'sanya',bgImage:'sanya-bg.pn
     derby:{best:{time:'6 побед',car:'Declasse Drift Yosemite, Dinka Double-T, Canis Terminus, Zirconium Stratum, Ocelot Pariah, Dundreary Landstalker XL',seria:'1, 5, 11, 14, 17, 19',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.03',car:'Vapid Slamvan',seria:2,worstLabel:'💀 Самый быстрый вылет ❄️'}},
     great:{best:{time:'02:29.98',car:'Canis Terminus',seria:11},worst:{time:'03:48.00, НФ',car:'Mammoth Patriot, Willard Faction',seria:'18, 3'}}
 }},
-max:{name:'Макс',color:'max',bgImage:'max-bg.png',image:'max-char.png',points:45,spent:'3 715 000 $',expensiveCar:'Progen Emerus',expensivePrice:'523 500 $',expensiveSeriya:17,cheapCar:'Dundreary Virgo Classic Custom',cheapPrice:'41 000 $',cheapSeriya:1,places:{first:61,second:62,third:54,fourth:32},seriesPlaces:{first:6,second:4,third:6,fourth:3},playerColors:[{name:'Красный',count:8,hex:'#ff0000'},{name:'Жёлтый',count:3,hex:'#ffff00'},{name:'Синий',count:2,hex:'#0066ff'},{name:'Белый',count:1,hex:'#ffffff'},{name:'Розовый',count:1,hex:'#ff69b4'},{name:'Серый',count:1,hex:'#808080'},{name:'Оранжевый',count:1,hex:'#ff8800'},{name:'Зелёный',count:1,hex:'#00cc00'},{name:'Сине-Фиолетовый',count:1,hex:'#4b0082'}],style:'🎄 Макс любит выбирать красный цвет (8 раз!), что делает его самым «горячим» гонщиком сезона. Он также часто выбирает жёлтый — цвет лидера. ❄️',disciplines:{
+max:{name:'Макс',color:'max',bgImage:'max-bg.png',image:'max-char.png',points:65,spent:'4 015 000 $',expensiveCar:'Progen Emerus',expensivePrice:'523 500 $',expensiveSeriya:17,cheapCar:'Dundreary Virgo Classic Custom',cheapPrice:'41 000 $',cheapSeriya:1,places:{first:65,second:63,third:57,fourth:34},seriesPlaces:{first:6,second:4,third:6,fourth:3},playerColors:[{name:'Красный',count:8,hex:'#ff0000'},{name:'Жёлтый',count:3,hex:'#ffff00'},{name:'Синий',count:2,hex:'#0066ff'},{name:'Белый',count:1,hex:'#ffffff'},{name:'Розовый',count:1,hex:'#ff69b4'},{name:'Серый',count:1,hex:'#808080'},{name:'Оранжевый',count:1,hex:'#ff8800'},{name:'Зелёный',count:1,hex:'#00cc00'},{name:'Сине-Фиолетовый',count:1,hex:'#4b0082'},{name:'Тёмно-Синий',count:1,hex:'#003366'}],style:'🎄 Макс любит выбирать красный цвет (8 раз!), что делает его самым «горячим» гонщиком сезона. Он также часто выбирает жёлтый — цвет лидера. ❄️',disciplines:{
     drag:{best:{time:'00:18.10, 00:19.26',car:'Western Reever, Pfister Comet SR',seria:'5, 11'},worst:{time:'00:30.26',car:'Dundreary Virgo Classic Custom',seria:1}},
     kart:{best:{time:'01:24.18',car:'Progen Emerus',seria:17},worst:{time:'НФ, 01:47.77',car:'Pfister Comet SR, Weeny Issi',seria:'11, 14'}},
     ferma:{best:{time:'01:27.11',car:'Dundreary Virgo Classic Custom',seria:1},worst:{time:'02:04.11',car:'Karin Rusty Rebel',seria:2}},
     mud:{best:{time:'01:11.18, 01:14.01',car:'Western Reever, Canis Freecrawler',seria:'5, 4'},worst:{time:'01:47.10',car:'Canis Freecrawler',seria:4}},
-    derby:{best:{time:'4 победы',car:'Canis Freecrawler, Karin Everon, Imponte Dukes, Mammoth Patriot',seria:'4, 12, 15, 18',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.20',car:'Ubermacht Sentinel Classic',seria:3,worstLabel:'💀 Самый быстрый вылет ❄️'}},
+    derby:{best:{time:'5 побед',car:'Canis Freecrawler, Karin Everon, Imponte Dukes, Mammoth Patriot',seria:'4, 12, 15, 18, 20',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.20',car:'Ubermacht Sentinel Classic',seria:3,worstLabel:'💀 Самый быстрый вылет ❄️'}},
     great:{best:{time:'02:43.12, 02:55.97',car:'Western Reever, Canis Freecrawler',seria:'5, 4'},worst:{time:'04:39.09',car:'Canis Terminus',seria:11}}
 }},
-yarik:{name:'Ярик',color:'yarik',bgImage:'yarik-bg.png',image:'yarik-char.png',points:37,spent:'4 158 500 $',expensiveCar:'Bravado Bison',expensivePrice:'498 000 $',expensiveSeriya:2,cheapCar:'Western Rampant Rocket',cheapPrice:'76 000 $',cheapSeriya:1,places:{first:58,second:47,third:49,fourth:55},seriesPlaces:{first:4,second:5,third:4,fourth:6},playerColors:[{name:'Жёлтый',count:4,hex:'#ffff00'},{name:'Красный',count:3,hex:'#ff0000'},{name:'Оранжевый',count:3,hex:'#ff8800'},{name:'Белый',count:2,hex:'#ffffff'},{name:'Лайм',count:1,hex:'#ccff00'},{name:'Чёрный',count:1,hex:'#000000'},{name:'Синий',count:1,hex:'#0066ff'},{name:'Голубой',count:1,hex:'#00ccff'},{name:'Серый',count:1,hex:'#808080'},{name:'Тёмно-Синий',count:1,hex:'#003366'}],style:'🎄 Ярик любит выбирать разные цвета — он перепробовал больше всех оттенков (10!). Это отражает его хаотичный стиль игры. ❄️',disciplines:{
+yarik:{name:'Ярик',color:'yarik',bgImage:'yarik-bg.png',image:'yarik-char.png',points:60,spent:'4 458 500 $',expensiveCar:'Bravado Bison',expensivePrice:'498 000 $',expensiveSeriya:2,cheapCar:'Western Rampant Rocket',cheapPrice:'76 000 $',cheapSeriya:1,places:{first:60,second:51,third:50,fourth:58},seriesPlaces:{first:4,second:5,third:4,fourth:6},playerColors:[{name:'Жёлтый',count:4,hex:'#ffff00'},{name:'Красный',count:3,hex:'#ff0000'},{name:'Оранжевый',count:3,hex:'#ff8800'},{name:'Белый',count:2,hex:'#ffffff'},{name:'Лайм',count:1,hex:'#ccff00'},{name:'Чёрный',count:2,hex:'#000000'},{name:'Синий',count:1,hex:'#0066ff'},{name:'Голубой',count:1,hex:'#00ccff'},{name:'Серый',count:1,hex:'#808080'},{name:'Тёмно-Синий',count:1,hex:'#003366'}],style:'🎄 Ярик любит выбирать разные цвета — он перепробовал больше всех оттенков (10!). Это отражает его хаотичный стиль игры. ❄️',disciplines:{
     drag:{best:{time:'00:21.27',car:'Maxwell Vagrant',seria:9},worst:{time:'00:31.25',car:'Grotti Brioso 300',seria:18}},
     kart:{best:{time:'01:21.25',car:'Maxwell Vagrant',seria:9},worst:{time:'НФ, 01:50.12',car:'Overflod Entity XF, Grotti Brioso 300',seria:'13, 18'}},
     ferma:{best:{time:'01:17.14, 01:39.27',car:'Western Rampant Rocket, Declasse Walton L35',seria:'1, 3'},worst:{time:'02:20.18',car:'Bravado Bison',seria:2}},
@@ -967,12 +1096,12 @@ yarik:{name:'Ярик',color:'yarik',bgImage:'yarik-bg.png',image:'yarik-char.pn
     derby:{best:{time:'2 победы',car:'Declasse Walton L35, Albany Manana',seria:'3, 7',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.00',car:'Dinka Sugoi',seria:17,worstLabel:'💀 Самый быстрый вылет ❄️'}},
     great:{best:{time:'02:51.01, 02:52.80',car:'Nagasaki Carbon RS, Maxwell Vagrant',seria:'5, 9'},worst:{time:'03:53.88, НФ',car:'Declasse Rancher XL, Weeny Issi Classic',seria:'4, 7'}}
 }},
-kirvl:{name:'Кирвл',color:'kirvl',bgImage:'kirvl-bg.png',image:'kirvl-char.png',points:41,spent:'4 006 000 $',expensiveCar:'Bravado Youga',expensivePrice:'500 000 $',expensiveSeriya:18,cheapCar:'Grotti Brioso 300 Widebody',cheapPrice:'46 000 $',cheapSeriya:1,places:{first:52,second:61,third:38,fourth:47},seriesPlaces:{first:5,second:4,third:4,fourth:5},playerColors:[{name:'Серый',count:3,hex:'#808080'},{name:'Красный',count:3,hex:'#ff0000'},{name:'Чёрный',count:2,hex:'#000000'},{name:'Синий',count:2,hex:'#0066ff'},{name:'Тёмно-Синий',count:1,hex:'#003366'},{name:'Розовый',count:1,hex:'#ff69b4'},{name:'Жёлтый',count:1,hex:'#ffff00'},{name:'Лайм',count:1,hex:'#ccff00'},{name:'Оранжево-жёлтый',count:1,hex:'#ffaa00'},{name:'Фиолетовый',count:1,hex:'#800080'},{name:'Белый',count:1,hex:'#ffffff'},{name:'Тёмно-Фиолетовый',count:1,hex:'#4b0082'}],style:'🎄 Кирвл любит выбирать «тёмные» цвета: чёрный, синий и фиолетовый. Это говорит о его спокойном, расчётливом стиле игры. ❄️',disciplines:{
+kirvl:{name:'Кирвл',color:'kirvl',bgImage:'kirvl-bg.png',image:'kirvl-char.png',points:61,spent:'4 306 000 $',expensiveCar:'Bravado Youga',expensivePrice:'500 000 $',expensiveSeriya:18,cheapCar:'Grotti Brioso 300 Widebody',cheapPrice:'46 000 $',cheapSeriya:1,places:{first:57,second:63,third:40,fourth:48},seriesPlaces:{first:5,second:4,third:4,fourth:5},playerColors:[{name:'Серый',count:3,hex:'#808080'},{name:'Красный',count:3,hex:'#ff0000'},{name:'Чёрный',count:2,hex:'#000000'},{name:'Синий',count:2,hex:'#0066ff'},{name:'Тёмно-Синий',count:1,hex:'#003366'},{name:'Розовый',count:1,hex:'#ff69b4'},{name:'Жёлтый',count:1,hex:'#ffff00'},{name:'Лайм',count:1,hex:'#ccff00'},{name:'Оранжево-жёлтый',count:1,hex:'#ffaa00'},{name:'Фиолетовый',count:1,hex:'#800080'},{name:'Белый',count:1,hex:'#ffffff'},{name:'Тёмно-Фиолетовый',count:1,hex:'#4b0082'},{name:'Тёмно-Серый',count:1,hex:'#444444'}],style:'🎄 Кирвл любит выбирать «тёмные» цвета: чёрный, синий и фиолетовый. Это говорит о его спокойном, расчётливом стиле игры. ❄️',disciplines:{
     drag:{best:{time:'00:21.04, 00:21.90',car:'Dinka Akuma, Dinka Jester',seria:'5, 6'},worst:{time:'00:30.18',car:'Bravado Youga',seria:18}},
     kart:{best:{time:'01:20.24',car:'Dinka Blista Kanjo',seria:12},worst:{time:'01:49.01',car:'Bravado Youga',seria:18}},
     ferma:{best:{time:'01:25.06',car:'Grotti Brioso 300 Widebody',seria:1},worst:{time:'НФ, 02:02.06',car:'Albany Primo, Albany Buccaneer',seria:'2, 3'}},
     mud:{best:{time:'01:09.18, 01:19.03',car:'Dinka Akuma, Emperor Vectre',seria:'5, 13'},worst:{time:'02:20.26',car:'Dinka Blista Kanjo',seria:12}},
-    derby:{best:{time:'5 побед',car:'Albany Primo, Dinka Jester, Lampadati Felon GT, Obey Omnis e-GT, Emperor Vectre',seria:'2, 6, 8, 9, 13',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.23',car:'Grotti Brioso 300 Widebody',seria:1,worstLabel:'💀 Самый быстрый вылет ❄️'}},
+    derby:{best:{time:'6 побед',car:'Albany Primo, Dinka Jester, Lampadati Felon GT, Obey Omnis e-GT, Emperor Vectre',seria:'2, 6, 8, 9, 13, 20',bestLabel:'🏆 Побед в дерби 🎄'},worst:{time:'00:02.23',car:'Grotti Brioso 300 Widebody',seria:1,worstLabel:'💀 Самый быстрый вылет ❄️'}},
     great:{best:{time:'03:03.58',car:'Emperor Vectre',seria:13},worst:{time:'НФ, 04:10.12',car:'Albany Buccaneer, Dinka Akuma, Dinka Blista Kanjo',seria:'3, 5, 12'}}
 }}
 };
@@ -1006,15 +1135,14 @@ function openModal(id){
         if (discNamesFull[key]) {
             const count = wins[key];
             const percentage = maxWins > 0 ? (count / maxWins) * 100 : 0;
-            const countText = count === 0 ? '0 побед' : (count === 1 ? '1 победа' : (count >= 2 && count <= 4 ? count + ' победы' : count + ' побед'));
+            const countText = count === 0 ? '0' : (count === 1 ? '1' : count);
             winsHtml += `
                 <div class="win-item">
                     <div class="win-disc">${discNamesFull[key]}</div>
                     <div class="win-bar-container">
-                        <div class="win-bar" style="width:${percentage}%">
-                            <span class="win-count">${countText} 🎄</span>
-                        </div>
+                        <div class="win-bar" style="width:${Math.max(percentage, 2)}%"></div>
                     </div>
+                    <div class="win-count ${count===0?'zero':''}">${countText}</div>
                 </div>
             `;
         }
@@ -1061,7 +1189,6 @@ function closeModal(){ document.getElementById('participantModal').classList.rem
 document.getElementById('participantModal').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
 
-// ===== УГАДАЙ КТО =====
 const guessData = [
     { series: 1, phrase: '"Я чё открывашка для вас?"', answer: ['sanya'], hint: '' },
     { series: 1, phrase: 'Диалог:\n"- Люби литературу и родителей\n- Люби маму как папу\n- А папу как брата\n- Брата как сестру\n- А сестру как тёщу\n- А тёщу как свою жену\n- А жену как собаку\n- А собаку как хомяка\n- А хомяка как зятя"', answer: ['sanya', 'max'], hint: '🎯 Нужно угадать двоих!' },
@@ -1091,7 +1218,11 @@ const guessData = [
     { series: 13, phrase: '"- Вы тоже зимой любите такую х@йню?\n- Какую?\n- Яйца об снег вытираете?\n- Да да, так а зачем вы их вытираете?"', answer: ['sanya', 'yarik'], hint: '🎯 Нужно угадать двоих!' },
     { series: 14, phrase: '"Мой тёзка усвестал в Китай"', answer: ['tashini'], hint: '' },
     { series: 14, phrase: '"Хочу раздеться чтобы про меня мемы писали"', answer: ['sanya'], hint: '' },
-    { series: 18, phrase: '"Чтоб ты пенис потерял на прыжке"', answer: ['sanya'], hint: '' }
+    { series: 18, phrase: '"Чтоб ты пенис потерял на прыжке"', answer: ['sanya'], hint: '' },
+    { series: 20, phrase: '"Чувак, я твой Ксяоми ночью разряжу"', answer: ['sanya'], hint: '🎄 Серия 20!' },
+    { series: 20, phrase: '"Ты, Даша Воронина, не хочешь с ним сделать что-нибудь?\n- А ты, [имя], не хочешь побыть на первом месте хотя бы раз?"', answer: ['sanya', 'kirvl'], hint: '🎯 Нужно угадать двоих! Серия 20!' },
+    { series: 20, phrase: '"Сейчас бы снюс закинуть"', answer: ['sanya'], hint: '🎄 Серия 20!' },
+    { series: 20, phrase: '"А ты научился контролировать свой оргАн?"\n(Сказал Саня)\n"-Орга\n-ЗМ"', answer: ['kirvl', 'max'], hint: '🎯 Саня уже указан! Угадай двоих остальных. Серия 20!' }
 ];
 
 const nameMap = {
